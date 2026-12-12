@@ -12,6 +12,10 @@ logged, without leaving the conversation:
 - "What did I log for Acme last week, and how many hours in total?"
 - "Log yesterday from 9:00 to 12:30: workshop with the client on the new onboarding flow."
 
+For Polish taxpayers it also checks a year of **IP Box** figures (the 5%
+relief on qualifying IP income) from your own documents: see
+[IP Box check](#ip-box-check-polish-taxpayers).
+
 There is nothing to install or run. You need a ShiftLog.it account (the
 connection works on every plan, including Free).
 
@@ -90,16 +94,74 @@ Redirect URIs must be `https`, or `http` to `localhost` or `127.0.0.1`.
 | `list_agents` | Lists your agents (the businesses or clients you log work for) and which one is current. | `tasks:read` |
 | `list_tasks` | Lists an agent's tasks for a range of days (up to 92 days and 500 tasks), with dates, hours, titles, descriptions, your references and whether a task is already in a report. | `tasks:read` |
 | `log_task` | Adds one task to an agent's work log: a date, the hours (or a start and end time), a description, and optionally a title and a reference such as a ticket id. | `tasks:write` |
+| `ipbox_check` | Checks a Polish taxpayer's IP Box for one tax year from figures your AI reads out of your documents: the IP work share per month, IP and non-IP revenue, costs, the nexus ratio, the qualifying income taxed at 5%, with findings in Polish. Reads and stores nothing in your account. | any connection |
 
 What the connection can't do:
 
 - **It only adds.** No tool changes or deletes a task; edit tasks in the app.
 - **It doesn't guess hours.** A task needs the duration you state.
 - **It can't reach anything else** in your account: no settings, billing,
-  reports or AI features.
+  reports or AI features. `ipbox_check` doesn't touch your account at all.
 
 A task logged through MCP is like any other: it gets the agent's hourly
 rate and appears in the work log, reports and exports.
+
+## IP Box check (Polish taxpayers)
+
+`ipbox_check` checks a year of the Polish IP Box from your own documents:
+sales invoices, your IP Box work record (ewidencja: hours, non-IP hours),
+costs and the KPiR, as spreadsheets or PDFs. Your AI reads them and sends
+the figures to the tool; the tool does the arithmetic and returns:
+
+- the IP work share (udział pracy IP) per month, IP and non-IP revenue,
+  costs split between IP and the rest, and the nexus ratio, each with its
+  working;
+- the qualifying income taxed at 5%, and the rest for your ordinary rate;
+- findings in plain Polish: what blocks a final result, and what to check;
+- if your documents state results (a yearly summary, an accountant's
+  calculation, a filed return), whether they match.
+
+It never guesses a missing fact: your AI asks you instead. It's free on
+every plan, including Free. It's a helper calculation, not tax advice:
+check the final figures with your accountant.
+
+A prompt to start with, in Polish:
+
+```
+Mam w tym folderze moją ewidencję IP Box za 2025 rok: miesięczne pliki i roczne podsumowanie. Sprawdź proszę moje IP Box za 2025 rok narzędziem ipbox_check.
+
+Kilka informacji z góry:
+- Rozliczam się podatkiem liniowym.
+- Tworzę oprogramowanie, do którego mam autorskie prawa majątkowe: to jedno kwalifikowane prawo IP.
+- Umowy z moimi klientami przenoszą na nich autorskie prawa majątkowe do kodu.
+- Przychód IP dzielę według godzin pracy, tak jak w ewidencji.
+- Nie potwierdzam jeszcze kompletności danych.
+
+Najpierw pokaż mi w tabeli, co odczytałeś z każdego pliku i skąd. Jeśli czegoś brakuje, zapytaj mnie, zamiast zgadywać. Potem pokaż wynik po polsku: udział pracy IP w każdym miesiącu, nexus, dochód kwalifikowany, podatek 5% i wszystkie uwagi, wyjaśnione prostymi słowami.
+```
+
+In claude.ai, attach the files to the chat. PDFs always work; Excel files
+need Claude's code execution and file analysis, which is on for most
+accounts.
+
+**What reaches our server** is only what your AI puts into the tool call:
+amounts, dates, hours, cost descriptions and client names, never the files
+themselves. We use it only to work out the answer: nothing is stored,
+logged or added to your account (section 2.9 of the
+[Privacy Policy](https://shiftlog.it/privacy)). You can see each call's
+input in your client. The check doesn't need real names, so you can ask
+your AI to leave them out:
+
+```
+Zanim wyślesz dane do ipbox_check, zanonimizuj je: zamiast nazw kontrahentów użyj „Klient A”, „Klient B” (konsekwentnie), opisy kosztów zastąp ogólnymi (np. „Licencja”, „Biuro”), a opisy projektów skróć do „opis jest”. Kwoty, daty i godziny zostaw bez zmian.
+```
+
+This hides the details from us, not from your AI: the documents are still
+read in your chat, as with anything you share there.
+
+To keep the IP Box records themselves all year (tasks with hours, IP
+rights, costs, the month and year calculation, PDF and Excel files for
+your accountant), there's ShiftLog.it's Gold plan.
 
 ## Your own rules: a skill
 
@@ -133,10 +195,14 @@ The consent page asks for two scopes:
 - `tasks:read`: see your agents and the tasks in your work log
 - `tasks:write`: add tasks to your work log
 
+`ipbox_check` needs neither: any connected account can use it, since it
+reads nothing from the account.
+
 ## Privacy and disconnecting
 
 The app you connect sees only what it reads through these tools at your
-request. What ShiftLog.it keeps about each connection, and for how long,
+request. Figures sent to `ipbox_check` are used only to work out its
+answer and are not stored or logged. What ShiftLog.it keeps about each connection, and for how long,
 is in section 2.9 of the [Privacy Policy](https://shiftlog.it/privacy).
 
 To end a connection, open **Settings**, then **Connected apps** in

@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "it.shiftlog/mcp",
   "title": "ShiftLog.it",
-  "description": "Log billable hours and generate AI-assisted monthly client timesheets from coding sessions.",
-  "version": "1.0.2",
+  "description": "Log billable hours, build client timesheets and check Polish IP Box figures from your AI.",
+  "version": "1.0.3",
   "websiteUrl": "https://shiftlog.it",
   "repository": {
     "url": "https://github.com/shiftlog-app/shiftlog-mcp",

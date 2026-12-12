@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "shiftlog",
-  "version": "1.0.1",
-  "description": "Log billable hours and look up your work log in ShiftLog.it, the timesheet app for contractors and freelancers.",
+  "version": "1.0.2",
+  "description": "Log billable hours and look up your work log in ShiftLog.it, the timesheet app for contractors and freelancers, and check Polish IP Box figures.",
   "author": {
     "name": "Softlane sp. z o.o.",
     "email": "support@shiftlog.it",
@@ -24,13 +24,14 @@
       "interface": {
         "displayName": "ShiftLog.it",
         "shortDescription": "Log billable hours from chat",
-        "longDescription": "ShiftLog.it is a work log and timesheet app for contractors and freelancers. Connect it to log the work you just did, with the hours, a description and an optional ticket reference, and to look up what you logged for a client or a period.\n\nYour entries go into the monthly timesheets and reports you send your clients, as PDF, CSV or Excel files.\n\nWhat you can do from ChatGPT:\n- Log a task: the date, the hours (or a start and end time), a description and optionally a title and a reference such as a ticket id.\n- List tasks for a range of days, with totals and whether a task is already in a report.\n- List your agents, the businesses or clients you log work for.\n\nThe connection can only read your agents and tasks and add tasks: it never edits or deletes anything.",
+        "longDescription": "ShiftLog.it is a work log and timesheet app for contractors and freelancers. Connect it to log the work you just did, with the hours, a description and an optional ticket reference, and to look up what you logged for a client or a period.\n\nYour entries go into the monthly timesheets and reports you send your clients, as PDF, CSV or Excel files.\n\nWhat you can do from ChatGPT:\n- Log a task: the date, the hours (or a start and end time), a description and optionally a title and a reference such as a ticket id.\n- List tasks for a range of days, with totals and whether a task is already in a report.\n- List your agents, the businesses or clients you log work for.\n- For Polish taxpayers: check a year of IP Box figures (the 5% relief on qualifying IP income) from your own invoices, work records and costs, with the qualifying income, the 5% tax and findings in Polish. Nothing you send for the check is stored.\n\nThe connection can only read your agents and tasks, add tasks and run the IP Box check: it never edits or deletes anything.",
         "developerName": "Softlane sp. z o.o.",
         "category": "Productivity",
         "capabilities": [
           "Log a task with its date, hours and description",
           "List logged tasks for a range of days",
-          "List the businesses or clients you log work for"
+          "List the businesses or clients you log work for",
+          "Check a Polish taxpayer's IP Box figures for a year"
         ],
         "websiteURL": "https://shiftlog.it",
         "supportURL": "https://shiftlog.it/blog/connect-shiftlog-to-chatgpt",
@@ -80,6 +81,12 @@
               "prompt": "Look at what I logged on ShiftLog in the first week of November 2026 and draft a short update email for my client.",
               "tools_triggered": "list_tasks",
               "expected_behavior": "Call list_tasks for the relevant agent and dates 2026-11-01 through 2026-11-07. Draft a short email using only returned task details. If no tasks are returned, say so and ask for context instead of fabricating completed work."
+            },
+            {
+              "description": "Check a Polish taxpayer's IP Box for one month from figures given in the prompt. Any connected account works; the tool reads no account data.",
+              "prompt": "Sprawdź moje IP Box za 2025 rok narzędziem ipbox_check. Rozliczam się podatkiem liniowym, mam jedno prawo IP do programu, który tworzę, a umowa z klientem przenosi prawa. Styczeń 2025: faktura 20 000 zł netto dla klienta A, 160 godzin pracy, w tym 16 godzin spoza IP. Koszt: licencja IDE 500 zł, tylko do pracy nad programem, własne prace B+R, faktura nr 1/2025. Przychód dzielę według godzin.",
+              "tools_triggered": "ipbox_check",
+              "expected_behavior": "Call ipbox_check once for 2025 with the linear tax form, the January invoice, 160 hours with 16 non-IP hours and the IDE licence as an IP cost in nexus category a. Report in Polish the IP work share of 90%, IP revenue of 18,000 PLN, nexus of 1, qualifying income of 17,500 PLN and the 5% tax of 875 PLN, and that the result is provisional because completeness was not confirmed. Do not invent figures not in the prompt."
             }
           ],
           "negative": [
@@ -94,12 +101,16 @@
             {
               "description": "The user asks for a generic invoice email, not for a summary of logged work. Offer a generic template without calling any ShiftLog tool or implying an invoice was created.",
               "prompt": "Write a polite template email for sending an invoice to a client."
+            },
+            {
+              "description": "A general question about the Polish IP Box, not a check of the user's own figures. Answer generally without calling ipbox_check or any other ShiftLog tool.",
+              "prompt": "Czym jest IP Box i kto może z niego skorzystać?"
             }
           ]
         }
       },
       "publication": {
-        "release_notes": "First release: log tasks, list tasks and list agents in ShiftLog.it.",
+        "release_notes": "Adds an IP Box check for Polish taxpayers (ipbox_check): a year's IP Box figures checked from the user's own documents, with findings in Polish.",
         "countries": []
       }
     }
