@@ -94,7 +94,7 @@ Redirect URIs must be `https`, or `http` to `localhost` or `127.0.0.1`.
 | `list_agents` | Lists your agents (the businesses or clients you log work for) and which one is current. | `tasks:read` |
 | `list_tasks` | Lists an agent's tasks for a range of days (up to 92 days and 500 tasks), with dates, hours, titles, descriptions, your references and whether a task is already in a report. | `tasks:read` |
 | `log_task` | Adds one task to an agent's work log: a date, the hours (or a start and end time), a description, and optionally a title and a reference such as a ticket id. | `tasks:write` |
-| `ipbox_check` | Checks a Polish taxpayer's IP Box for one tax year from figures your AI reads out of your documents: the IP work share per month, IP and non-IP revenue, costs, the nexus ratio, the qualifying income taxed at 5%, with findings in Polish. Reads and stores nothing in your account. | any connection |
+| `ipbox_check` | Checks a Polish taxpayer's IP Box for one tax year from figures your AI reads out of your documents: the IP work share per month, IP and non-IP revenue, costs, the nexus ratio, the qualifying income taxed at 5%, with findings in Polish. Reads and stores nothing in your account. | none |
 
 What the connection can't do:
 
