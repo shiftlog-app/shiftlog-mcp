@@ -1,0 +1,25 @@
+{
+  "name": "shiftlog",
+  "displayName": "ShiftLog.it: Timesheets & IP Box",
+  "version": "1.0.0",
+  "description": "Log billable hours and read your work log in ShiftLog.it, the timesheet app for contractors and freelancers. For Polish taxpayers, also check your IP Box records (ewidencja IP Box): IP work share, nexus ratio and 5% qualifying income, from your invoices, hours and KPiR.",
+  "author": {
+    "name": "Softlane sp. z o.o.",
+    "email": "support@shiftlog.it",
+    "url": "https://shiftlog.it"
+  },
+  "homepage": "https://shiftlog.it",
+  "repository": "https://github.com/shiftlog-app/shiftlog-mcp",
+  "license": "MIT",
+  "keywords": [
+    "timesheet",
+    "time tracking",
+    "freelance",
+    "ip box",
+    "ewidencja ip box",
+    "nexus",
+    "polish tax",
+    "podatki"
+  ],
+  "privacyPolicyUrl": "https://shiftlog.it/privacy"
+}
