@@ -1,11 +1,11 @@
 ---
 name: shiftlog-work-log
-description: Use when the user wants to log work they did (hours, a task, a client call, a day's notes) in ShiftLog.it, or to look up, total or summarise work already logged there, for example to answer how many hours went to a client or to draft a client update from the logged tasks.
+description: Use when the user wants to log work they did (hours, a task, a client call, a day's notes) in ShiftLog, or to look up, total or summarise work already logged there, for example to answer how many hours went to a client or to draft a client update from the logged tasks.
 ---
 
-# Logging and reading work in ShiftLog.it
+# Logging and reading work in ShiftLog
 
-ShiftLog.it is the user's work log and timesheet app. Each **agent** is one business or client
+ShiftLog is the user's work log and timesheet app. Each **agent** is one business or client
 the user logs work for; tasks logged to an agent end up on the timesheets and reports the user
 sends that client.
 
@@ -35,4 +35,4 @@ sends that client.
 ## Limits
 
 The tools can't edit or delete tasks. If the user asks for that, explain that it's done in the
-ShiftLog.it app, at https://shiftlog.it.
+ShiftLog app.

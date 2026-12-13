@@ -3,12 +3,12 @@ name: ipbox-check
 description: Check a Polish taxpayer's IP Box (the 5% tax on qualifying IP income) for one tax year from their own documents. Use when the user wants their IP Box records checked or calculated, for example "sprawdź moją ewidencję IP Box", "czy dobrze policzyłem IP Box", "policz nexus i dochód do 5%", or attaches an IP Box spreadsheet (ewidencja), sales invoices, a KPiR or an accountant's IP Box calculation. Not for general questions about what IP Box is.
 ---
 
-# Checking a Polish IP Box year with ShiftLog.it
+# Checking a Polish IP Box year with ShiftLog
 
-The `ipbox_check` tool of the ShiftLog.it connector does the IP Box arithmetic for one tax
+The `ipbox_check` tool of the ShiftLog connector does the IP Box arithmetic for one tax
 year: the IP work share per month (udział pracy IP), IP and non-IP revenue, costs by bucket,
 the nexus ratio, the qualifying income taxed at 5% and the rest for the ordinary rate, with
-findings in Polish. It stores nothing and reads nothing from the user's ShiftLog.it account.
+findings in Polish. It stores nothing and reads nothing from the user's ShiftLog account.
 Your job is to read the user's documents accurately and pass the figures; the tool does the
 calculation.
 
